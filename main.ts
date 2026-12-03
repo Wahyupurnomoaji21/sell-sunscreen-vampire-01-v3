@@ -33,6 +33,9 @@ function checkLine(line: string): void {
   if (line.trim().length === 0) {
     fail("line is blank");
   }
+  if (line !== line.trim()) {
+    fail("line must not start or end with whitespace");
+  }
   if (/\r|\n/.test(line)) {
     fail("line must not contain a newline");
   }
